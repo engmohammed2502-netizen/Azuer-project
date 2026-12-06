@@ -10,7 +10,7 @@ RUN pip install --upgrade pip && pip install -r requirements.txt
 
 COPY . /app/
 
-# تجميع الملفات الثابتة عشان تظهر الألوان والتصميمات صح للزوار
+# Collect static files so styles and layouts render correctly for visitors
 RUN python manage.py collectstatic --noinput
 
 CMD ["bash", "-c", "python manage.py makemigrations && python manage.py migrate && python manage.py create_root_user && gunicorn wsgi:application --bind 0.0.0.0:8000"]
